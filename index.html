@@ -1,0 +1,449 @@
+<title>DharaCheck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a single-column phone-shell mock centered on a quiet editorial ground;
+   olive/khaki identity from the DharaCheck design system. */
+:root{
+  --page:#EEEBE0; --ground:#E3DECE;
+  --ink:#1B241A; --muted:#5C6553;
+  --card:#FFFFFF; --panel:#E8E1CB; --line:rgba(27,36,26,.12);
+  --olive:#405436; --olive-ink:#FFFFFF; --olive-soft:#5B7049;
+  --ok-bg:#E3EFD8; --ok-ink:#2F4A1F;
+  --bad-bg:#FBE4E6; --bad-ink:#902C35;
+  --warn-bg:#FBEDC8; --warn-ink:#7A5200;
+  --review-bg:#E7E9F3; --review-ink:#3C4674;
+  --shadow:0 18px 40px -24px rgba(27,36,26,.55);
+  --f-head:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --f-bn:"Noto Sans Bengali","Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0E120D; --ground:#141A12;
+  --ink:#ECEFE6; --muted:#9AA48D;
+  --card:#1C2319; --panel:#2A3326; --line:rgba(236,239,230,.12);
+  --olive:#BCD0AA; --olive-ink:#141A12; --olive-soft:#9FB88A;
+  --ok-bg:#223018; --ok-ink:#C7E4A8;
+  --bad-bg:#3E1F23; --bad-ink:#FFB6BC;
+  --warn-bg:#3A2E12; --warn-ink:#FFDF95;
+  --review-bg:#232743; --review-ink:#C3CBF0;
+  --shadow:0 18px 44px -26px rgba(0,0,0,.8);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --page:#0E120D; --ground:#141A12;
+  --ink:#ECEFE6; --muted:#9AA48D;
+  --card:#1C2319; --panel:#2A3326; --line:rgba(236,239,230,.12);
+  --olive:#BCD0AA; --olive-ink:#141A12; --olive-soft:#9FB88A;
+  --ok-bg:#223018; --ok-ink:#C7E4A8;
+  --bad-bg:#3E1F23; --bad-ink:#FFB6BC;
+  --warn-bg:#3A2E12; --warn-ink:#FFDF95;
+  --review-bg:#232743; --review-ink:#C3CBF0;
+  --shadow:0 18px 44px -26px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:
+    radial-gradient(1200px 500px at 50% -10%, color-mix(in srgb, var(--olive) 14%, transparent), transparent 70%),
+    var(--ground);
+  color:var(--ink); font-family:var(--f-body); line-height:1.5;
+  -webkit-font-smoothing:antialiased; font-feature-settings:"ss01";
+}
+.wrap{
+  max-width:1060px; margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-block:clamp(22px,5vw,52px);
+}
+
+/* top strip */
+.masthead{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:clamp(20px,4vw,34px)}
+.mark{display:flex; align-items:center; gap:11px; margin-right:auto}
+.mark .glyph{width:40px;height:40px;flex:none}
+.mark b{font-family:var(--f-head); font-weight:700; font-size:1.3rem; letter-spacing:-.02em}
+.mark .bn{font-family:var(--f-bn); color:var(--muted); font-size:.9rem; font-weight:600}
+.r1-badge{font-family:var(--f-head); font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--olive); border:1px solid color-mix(in srgb,var(--olive) 45%,transparent); padding:6px 11px; border-radius:999px}
+.ctrl{display:inline-flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px}
+.ctrl button{font:inherit; font-size:.82rem; font-weight:600; border:0; background:transparent; color:var(--muted);
+  padding:7px 13px; border-radius:999px; cursor:pointer}
+.ctrl button[aria-pressed="true"]{background:var(--olive); color:var(--olive-ink)}
+
+/* hero */
+.hero{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(24px,4vw,48px); align-items:center;
+  margin-bottom:clamp(30px,5vw,56px)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.kicker{font-family:var(--f-head); font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--olive-soft)}
+.hero h1{font-family:var(--f-head); font-weight:700; letter-spacing:-.025em; line-height:1.03;
+  font-size:clamp(2.2rem,5.6vw,3.6rem); margin:.5rem 0 0; text-wrap:balance}
+.hero h1 .accent{color:var(--olive)}
+.lede{font-size:1.07rem; color:var(--muted); max-width:46ch; margin:1.1rem 0 0}
+.hero-meta{display:flex; gap:10px; flex-wrap:wrap; margin-top:1.5rem}
+.tag{font-size:.8rem; font-weight:600; background:var(--panel); color:var(--ink); padding:7px 12px; border-radius:9px}
+.tag.sdg{background:var(--olive); color:var(--olive-ink)}
+
+/* phone */
+.phone{justify-self:center; width:min(340px,100%);
+  background:var(--card); border:1px solid var(--line); border-radius:34px; box-shadow:var(--shadow);
+  padding:12px; }
+.screen{background:var(--page); border-radius:24px; overflow:hidden; min-height:558px; display:flex; flex-direction:column}
+.appbar{background:var(--olive); color:var(--olive-ink); padding:15px 16px; display:flex; align-items:center; gap:10px}
+.appbar .t{font-family:var(--f-head); font-weight:700; font-size:1rem; flex:1}
+.appbar button{background:transparent;border:0;color:inherit;cursor:pointer;font-size:1.05rem;padding:4px;border-radius:8px;opacity:.9}
+.appbar button:hover{opacity:1;background:rgba(255,255,255,.16)}
+.view{padding:16px; display:flex; flex-direction:column; gap:13px; flex:1; overflow-y:auto}
+.view h2{font-family:var(--f-head); font-size:1.05rem; margin:0}
+.sub{color:var(--muted); font-size:.85rem; margin:0}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:15px; display:flex; flex-direction:column; gap:11px}
+.field{display:flex; flex-direction:column; gap:4px}
+.field label{font-size:.72rem; color:var(--muted); font-weight:600; letter-spacing:.02em}
+.field .val{font-size:.95rem; font-weight:600; background:var(--page); border:1px solid var(--line); border-radius:9px; padding:9px 11px}
+.field .val.editable{border-color:color-mix(in srgb,var(--olive) 35%,var(--line))}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+.btn{font:inherit; font-weight:700; font-size:.92rem; border:0; border-radius:11px; padding:12px; cursor:pointer;
+  background:var(--olive); color:var(--olive-ink); display:flex; align-items:center; justify-content:center; gap:8px; width:100%}
+.btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+
+.chip{display:inline-flex; align-items:center; gap:8px; font-family:var(--f-head); font-weight:700; font-size:.92rem;
+  padding:9px 15px; border-radius:999px; align-self:flex-start}
+.chip.ok{background:var(--ok-bg); color:var(--ok-ink)}
+.chip.bad{background:var(--bad-bg); color:var(--bad-ink)}
+.chip.warn{background:var(--warn-bg); color:var(--warn-ink)}
+.chip.review{background:var(--review-bg); color:var(--review-ink)}
+
+.finding{display:flex; gap:9px; font-size:.84rem; align-items:flex-start}
+.finding .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}
+.dot.crit{background:var(--bad-ink)} .dot.warn{background:var(--warn-ink)} .dot.info{background:var(--muted)}
+.hashline{font-family:ui-monospace,"Cascadia Code",monospace; font-size:.68rem; color:var(--muted); word-break:break-all}
+.pill{display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  background:var(--panel); color:var(--muted); padding:4px 9px; border-radius:999px; align-self:flex-start}
+
+.samples{display:flex; flex-direction:column; gap:9px}
+.sample{display:flex; align-items:center; gap:11px; text-align:left; background:var(--card); border:1px solid var(--line);
+  border-radius:13px; padding:12px; cursor:pointer; font:inherit; color:var(--ink); width:100%}
+.sample:hover{border-color:var(--olive)}
+.sample .ico{width:34px;height:34px;border-radius:9px;background:var(--panel);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.sample .g{flex:1; min-width:0}
+.sample .g b{display:block; font-size:.88rem; font-family:var(--f-head)}
+.sample .g span{font-size:.76rem; color:var(--muted)}
+.sample .arr{color:var(--muted)}
+
+.case-row{display:flex; align-items:center; gap:11px; background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:11px 13px}
+.case-row .g{flex:1;min-width:0}
+.case-row .g b{font-size:.84rem; font-family:var(--f-head); display:block}
+.case-row .g span{font-size:.74rem;color:var(--muted)}
+.ministatus{font-size:.68rem; font-weight:700; padding:3px 9px; border-radius:999px}
+
+.flow-note{display:flex; gap:9px; align-items:flex-start; background:var(--panel); border-radius:11px; padding:11px; font-size:.78rem; color:var(--muted)}
+
+/* explainer strip under phone */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:clamp(34px,6vw,60px)}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
+.step .n{font-family:var(--f-head); font-weight:700; color:var(--olive); font-size:.8rem; letter-spacing:.08em}
+.step h3{font-family:var(--f-head); font-size:1rem; margin:.5rem 0 .3rem}
+.step p{font-size:.86rem; color:var(--muted); margin:0}
+
+.mock-banner{margin-top:clamp(28px,5vw,48px); background:color-mix(in srgb,var(--olive) 10%,var(--card));
+  border:1px solid color-mix(in srgb,var(--olive) 30%,var(--line)); border-radius:16px; padding:18px 20px;
+  display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap}
+.mock-banner .ic{font-size:1.3rem}
+.mock-banner div{flex:1; min-width:240px}
+.mock-banner h4{font-family:var(--f-head); margin:0 0 4px; font-size:.98rem}
+.mock-banner p{margin:0; font-size:.86rem; color:var(--muted)}
+
+footer{margin-top:clamp(30px,5vw,50px); color:var(--muted); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+.bn{font-family:var(--f-bn)}
+.hidden{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .screen{transition:opacity .18s ease}
+  .fade{animation:f .22s ease}
+  @keyframes f{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="mark">
+      <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="var(--olive)" d="M24 3 8 9v13c0 10.5 6.8 19.4 16 22 9.2-2.6 16-11.5 16-22V9z"/>
+        <path fill="var(--olive-ink)" d="m21 30-5.2-5.2-2.8 2.8 8 8 15-15-2.8-2.8z"/>
+      </svg>
+      <div>
+        <b>DharaCheck</b>
+        <div class="bn">ধারাচেক</div>
+      </div>
+    </div>
+    <span class="r1-badge">Round 1 · Prototype</span>
+    <div class="ctrl" role="group" aria-label="Language">
+      <button id="lang-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+      <button id="lang-bn" aria-pressed="false" onclick="setLang('bn')">বাংলা</button>
+    </div>
+    <div class="ctrl" role="group" aria-label="Theme">
+      <button id="th-light" aria-pressed="true" onclick="setTheme('light')">☀</button>
+      <button id="th-dark" aria-pressed="false" onclick="setTheme('dark')">☾</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker" data-i="kicker">Road Transport Act, 2018 · Bangladesh</div>
+      <h1 data-i="h1">Does the fine on your receipt <span class="accent" data-i="h1b">actually match the law?</span></h1>
+      <p class="lede" data-i="lede">A traffic fine lists an offence, a legal section, and an amount. DharaCheck checks that the three agree with the Road Transport Act, 2018 — and sends anything unclear to a human reviewer.</p>
+      <div class="hero-meta">
+        <span class="tag sdg">SDG Target 8.2</span>
+        <span class="tag" data-i="t1">Bangla &amp; English</span>
+        <span class="tag" data-i="t2">Explained verdicts</span>
+        <span class="tag" data-i="t3">Fleet review queue</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="screen" id="screen"></div>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="How it works">
+    <div class="step"><div class="n">01</div><h3 data-i="s1h">Scan</h3><p data-i="s1p">Photograph or upload the receipt — Bangla, English, or mixed.</p></div>
+    <div class="step"><div class="n">02</div><h3 data-i="s2h">Confirm</h3><p data-i="s2p">Check the read-back fields against the paper and fix anything unclear.</p></div>
+    <div class="step"><div class="n">03</div><h3 data-i="s3h">Verify</h3><p data-i="s3p">A rule engine checks offence, section, and amount against the 2018 Act.</p></div>
+    <div class="step"><div class="n">04</div><h3 data-i="s4h">Explain</h3><p data-i="s4p">Get a clear verdict and reason, or a referral to a human reviewer.</p></div>
+  </section>
+
+  <div class="mock-banner">
+    <span class="ic">🧪</span>
+    <div>
+      <h4 data-i="mbh">This is a Round 1 prototype</h4>
+      <p data-i="mbp">The screens show the full user flow with sample receipts. The deterministic rule engine, OCR and backend are built during the Dec 11–20 phase and demoed on Dec 21.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>DharaCheck · Aethermind 2026 · Industry &amp; Enterprise Automation</span>
+    <span data-i="foot">Rule data interpreted from the Road Transport Act, 2018. Not legal advice.</span>
+  </footer>
+</div>
+
+<script>
+/* ---------- bilingual strings ---------- */
+const I = {
+  kicker:{en:"Road Transport Act, 2018 · Bangladesh", bn:"সড়ক পরিবহন আইন, ২০১৮ · বাংলাদেশ"},
+  h1:{en:"Does the fine on your receipt", bn:"আপনার রসিদের জরিমানা কি"},
+  h1b:{en:"actually match the law?", bn:"আসলেই আইনের সাথে মেলে?"},
+  lede:{en:"A traffic fine lists an offence, a legal section, and an amount. DharaCheck checks that the three agree with the Road Transport Act, 2018 — and sends anything unclear to a human reviewer.",
+        bn:"একটি ট্রাফিক জরিমানায় অপরাধ, আইনি ধারা ও পরিমাণ থাকে। ধারাচেক যাচাই করে এই তিনটি সড়ক পরিবহন আইন, ২০১৮-এর সাথে মেলে কিনা — অস্পষ্ট কিছু মানব পর্যালোচকের কাছে পাঠায়।"},
+  t1:{en:"Bangla & English", bn:"বাংলা ও ইংরেজি"}, t2:{en:"Explained verdicts", bn:"ব্যাখ্যাসহ ফলাফল"}, t3:{en:"Fleet review queue", bn:"ফ্লিট রিভিউ কিউ"},
+  s1h:{en:"Scan",bn:"স্ক্যান"}, s1p:{en:"Photograph or upload the receipt — Bangla, English, or mixed.",bn:"রসিদের ছবি তুলুন বা আপলোড করুন — বাংলা, ইংরেজি বা মিশ্র।"},
+  s2h:{en:"Confirm",bn:"নিশ্চিত"}, s2p:{en:"Check the read-back fields against the paper and fix anything unclear.",bn:"পঠিত তথ্য কাগজের সাথে মিলিয়ে অস্পষ্ট কিছু ঠিক করুন।"},
+  s3h:{en:"Verify",bn:"যাচাই"}, s3p:{en:"A rule engine checks offence, section, and amount against the 2018 Act.",bn:"একটি নিয়ম-ইঞ্জিন অপরাধ, ধারা ও পরিমাণ ২০১৮ আইনের সাথে মেলায়।"},
+  s4h:{en:"Explain",bn:"ব্যাখ্যা"}, s4p:{en:"Get a clear verdict and reason, or a referral to a human reviewer.",bn:"স্পষ্ট ফলাফল ও কারণ পান, অথবা মানব পর্যালোচকের কাছে প্রেরণ।"},
+  mbh:{en:"This is a Round 1 prototype",bn:"এটি রাউন্ড ১ প্রোটোটাইপ"},
+  mbp:{en:"The screens show the full user flow with sample receipts. The deterministic rule engine, OCR and backend are built during the Dec 11–20 phase and demoed on Dec 21.",
+       bn:"স্ক্রিনগুলো নমুনা রসিদসহ সম্পূর্ণ ব্যবহার-প্রবাহ দেখায়। নিয়ম-ইঞ্জিন, OCR ও ব্যাকএন্ড ১১–২০ ডিসেম্বর ধাপে তৈরি হয়ে ২১ ডিসেম্বর প্রদর্শিত হবে।"},
+  foot:{en:"Rule data interpreted from the Road Transport Act, 2018. Not legal advice.",bn:"নিয়ম-তথ্য সড়ক পরিবহন আইন, ২০১৮ থেকে ব্যাখ্যাকৃত। আইনি পরামর্শ নয়।"},
+  // app
+  scan_title:{en:"New case",bn:"নতুন মামলা"}, scan_sub:{en:"Pick a sample receipt to try the flow",bn:"প্রবাহটি দেখতে একটি নমুনা রসিদ বাছুন"},
+  take:{en:"Take a photo",bn:"ছবি তুলুন"}, choose:{en:"Choose a file",bn:"ফাইল নির্বাচন"},
+  or_sample:{en:"Or try a sample receipt",bn:"অথবা নমুনা রসিদ দেখুন"},
+  confirm_title:{en:"Confirm the fields",bn:"তথ্য নিশ্চিত করুন"}, confirm_sub:{en:"Tap a field to correct it, then verify",bn:"ঠিক করতে ট্যাপ করুন, তারপর যাচাই"},
+  offence:{en:"Offence",bn:"অপরাধ"}, amount:{en:"Amount (BDT)",bn:"জরিমানা (টাকা)"}, section:{en:"Cited section",bn:"উল্লিখিত ধারা"},
+  date:{en:"Date",bn:"তারিখ"}, vehicle:{en:"Vehicle no.",bn:"গাড়ির নম্বর"}, receiptno:{en:"Receipt no.",bn:"রসিদ নম্বর"}, location:{en:"Location",bn:"স্থান"},
+  verify:{en:"Verify against the Act",bn:"আইনের সাথে যাচাই"},
+  result_title:{en:"Result",bn:"ফলাফল"}, explanation:{en:"Explanation",bn:"ব্যাখ্যা"}, findings:{en:"Findings",bn:"পর্যবেক্ষণ"},
+  integrity:{en:"Integrity · audit trail",bn:"অখণ্ডতা · নিরীক্ষা"}, checked_against:{en:"Checked against",bn:"যাচাই হয়েছে"},
+  again:{en:"Try another receipt",bn:"আরেকটি রসিদ"}, my_cases:{en:"My cases",bn:"আমার মামলা"},
+  back_home:{en:"Home",bn:"হোম"}, applicable:{en:"Applicable limit",bn:"প্রযোজ্য সীমা"}, sampledata:{en:"Sample data",bn:"নমুনা তথ্য"},
+};
+
+/* ---------- sample receipts + their deterministic verdicts ---------- */
+const SAMPLES = [
+  { id:"TR1245654564", ico:"🏍️",
+    name:{en:"Speeding — within limit",bn:"গতিসীমা — সীমার মধ্যে"},
+    desc:{en:"Gulshan 2 · Tk 5,000",bn:"গুলশান ২ · ৳ ৫,০০০"},
+    fields:{ offence:{en:"Driving over the speed limit",bn:"গতিসীমার বেশি গতিতে চালানো"}, amount:"5,000", section:"79",
+      date:"2024-09-12", vehicle:{en:"Dhaka Metro GA-12-3456",bn:"ঢাকা মেট্রো গ-১২-৩৪৫৬"}, receiptno:"TR1245654564", location:{en:"Gulshan 2, Dhaka",bn:"গুলশান ২, ঢাকা"} },
+    verdict:"valid", offenceTitle:{en:"Driving in excess of the speed limit (s.79)",bn:"গতিসীমার বেশি চালানো (ধারা ৭৯)"}, limit:"10,000",
+    exp:{en:"Consistent with the checked rules. The amount is within the limit for a first speeding offence under section 79.",
+         bn:"পরীক্ষিত নিয়মের সাথে সামঞ্জস্যপূর্ণ। ধারা ৭৯ অনুযায়ী প্রথম অপরাধের সীমার মধ্যে পরিমাণটি রয়েছে।"},
+    findings:[ {s:"info",en:"Matched offence: speeding (section 79).",bn:"মিল: গতিসীমা লঙ্ঘন (ধারা ৭৯)।"},
+      {s:"info",en:"Cited section 79 matches the offence.",bn:"উল্লিখিত ধারা ৭৯ অপরাধের সাথে মেলে।"},
+      {s:"info",en:"Fine 5,000 is within the 10,000 BDT limit.",bn:"জরিমানা ৫,০০০ সীমা ১০,০০০ টাকার মধ্যে।"} ] },
+
+  { id:"DMP-556677", ico:"🚗",
+    name:{en:"No licence — fine too high",bn:"লাইসেন্স নেই — জরিমানা অত্যধিক"},
+    desc:{en:"Mohakhali · Tk 50,000",bn:"মহাখালী · ৳ ৫০,০০০"},
+    fields:{ offence:{en:"Driving without a valid driving licence",bn:"বৈধ লাইসেন্স ছাড়া চালানো"}, amount:"50,000", section:"66",
+      date:"2024-09-12", vehicle:{en:"Dhaka Metro GA-11-2233",bn:"ঢাকা মেট্রো গ-১১-২২৩৩"}, receiptno:"DMP-556677", location:{en:"Mohakhali, Dhaka",bn:"মহাখালী, ঢাকা"} },
+    verdict:"bad", vlabel:"fine_too_high", offenceTitle:{en:"Driving without a licence (s.66)",bn:"লাইসেন্স ছাড়া চালানো (ধারা ৬৬)"}, limit:"25,000",
+    exp:{en:"Fine too high. The amount exceeds the statutory maximum of 25,000 BDT for driving without a licence under section 66.",
+         bn:"জরিমানা অত্যধিক। ধারা ৬৬ অনুযায়ী লাইসেন্স ছাড়া চালানোর আইনি সর্বোচ্চ ২৫,০০০ টাকার বেশি।"},
+    findings:[ {s:"info",en:"Matched offence: no licence (section 66).",bn:"মিল: লাইসেন্স নেই (ধারা ৬৬)।"},
+      {s:"crit",en:"Fine 50,000 exceeds the 25,000 BDT maximum.",bn:"জরিমানা ৫০,০০০ সর্বোচ্চ ২৫,০০০ টাকার বেশি।"} ] },
+
+  { id:"RAJ-9900", ico:"🚦",
+    name:{en:"Signal — section mismatch",bn:"সিগনাল — ধারা অমিল"},
+    desc:{en:"Shaheb Bazar · Tk 3,000",bn:"সাহেব বাজার · ৳ ৩,০০০"},
+    fields:{ offence:{en:"Disobeying a red traffic signal",bn:"লাল ট্রাফিক সংকেত অমান্য"}, amount:"3,000", section:"66",
+      date:"2024-08-20", vehicle:{en:"Rajshahi Metro HA-22-1100",bn:"রাজশাহী মেট্রো হ-২২-১১০০"}, receiptno:"RAJ-9900", location:{en:"Shaheb Bazar, Rajshahi",bn:"সাহেব বাজার, রাজশাহী"} },
+    verdict:"bad", vlabel:"reason_mismatch", offenceTitle:{en:"Disobeying a traffic signal (s.81)",bn:"ট্রাফিক সংকেত অমান্য (ধারা ৮১)"}, limit:"5,000",
+    exp:{en:"Reason mismatch. The receipt describes a signal violation (section 81) but cites section 66, which covers driving without a licence.",
+         bn:"কারণ অমিল। রসিদে সংকেত লঙ্ঘন (ধারা ৮১) বর্ণিত কিন্তু ধারা ৬৬ উল্লিখিত, যা লাইসেন্সবিহীন চালনা সংক্রান্ত।"},
+    findings:[ {s:"info",en:"Matched offence: signal violation (section 81).",bn:"মিল: সংকেত লঙ্ঘন (ধারা ৮১)।"},
+      {s:"crit",en:"Cited section 66 does not match the offence (expected 81).",bn:"উল্লিখিত ধারা ৬৬ অপরাধের সাথে মেলে না (প্রত্যাশিত ৮১)।"},
+      {s:"info",en:"Fine 3,000 is within the 5,000 BDT limit.",bn:"জরিমানা ৩,০০০ সীমা ৫,০০০ টাকার মধ্যে।"} ] },
+
+  { id:"CTG-7788", ico:"⚠️",
+    name:{en:"Accident — manual review",bn:"দুর্ঘটনা — মানব পর্যালোচনা"},
+    desc:{en:"Agrabad · referred",bn:"আগ্রাবাদ · প্রেরিত"},
+    fields:{ offence:{en:"Accident with grievous injury",bn:"গুরুতর আঘাতসহ দুর্ঘটনা"}, amount:"—", section:"105",
+      date:"2024-10-01", vehicle:{en:"Chatto Metro LA-19-8877",bn:"চট্ট মেট্রো ল-১৯-৮৮৭৭"}, receiptno:"CTG-7788", location:{en:"Agrabad, Chattogram",bn:"আগ্রাবাদ, চট্টগ্রাম"} },
+    verdict:"review", vlabel:"manual_review", offenceTitle:{en:"Accident / grievous injury (s.105)",bn:"দুর্ঘটনা / গুরুতর আঘাত (ধারা ১০৫)"}, limit:"—",
+    exp:{en:"Referred for human review. Serious cases under section 105 are decided by the appropriate court; a monetary check alone is not sufficient.",
+         bn:"মানব পর্যালোচনার জন্য প্রেরিত। ধারা ১০৫-এর গুরুতর ঘটনা উপযুক্ত আদালত নির্ধারণ করে; শুধু আর্থিক যাচাই যথেষ্ট নয়।"},
+    findings:[ {s:"warn",en:"Serious offence type — always reviewed by a human.",bn:"গুরুতর অপরাধ — সর্বদা মানব পর্যালোচনায়।"},
+      {s:"info",en:"Matched offence: accident, grievous injury (section 105).",bn:"মিল: দুর্ঘটনা, গুরুতর আঘাত (ধারা ১০৫)।"} ] },
+];
+
+/* ---------- state ---------- */
+let lang = "en", route = {name:"scan"}, pick = null;
+try{ lang = localStorage.getItem("dc.lang") || "en"; }catch{}
+try{ const th = localStorage.getItem("dc.theme"); if(th) document.documentElement.dataset.theme = th; }catch{}
+
+const L = (o)=> typeof o==="string" ? o : (o?.[lang] ?? o?.en ?? "");
+const t = (k)=> (I[k]||{})[lang] || (I[k]||{}).en || k;
+
+function setLang(x){ lang=x; try{localStorage.setItem("dc.lang",x)}catch{}
+  document.getElementById("lang-en").setAttribute("aria-pressed", x==="en");
+  document.getElementById("lang-bn").setAttribute("aria-pressed", x==="bn");
+  paintStatic(); render();
+}
+function setTheme(x){ document.documentElement.dataset.theme=x; try{localStorage.setItem("dc.theme",x)}catch{}
+  document.getElementById("th-light").setAttribute("aria-pressed", x==="light");
+  document.getElementById("th-dark").setAttribute("aria-pressed", x==="dark");
+}
+function paintStatic(){
+  document.querySelectorAll("[data-i]").forEach(el=>{ el.textContent = t(el.getAttribute("data-i")); });
+  document.documentElement.lang = lang==="bn" ? "bn" : "en";
+}
+
+/* ---------- render helpers ---------- */
+const esc = (s)=> String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bn = (s)=> lang==="bn" ? `<span class="bn">${esc(L(s))}</span>` : esc(L(s));
+
+function appbar(title, home){
+  return `<div class="appbar">
+    ${home?`<button title="${t('back_home')}" onclick="go('scan')">🏠</button>`:`<span style="font-size:1.1rem">🛡️</span>`}
+    <span class="t">${esc(title)}</span>
+    <button title="${t('my_cases')}" onclick="go('cases')">🧾</button>
+  </div>`;
+}
+
+function viewScan(){
+  const samples = SAMPLES.map((s,i)=>`
+    <button class="sample" onclick="go('confirm',${i})">
+      <span class="ico">${s.ico}</span>
+      <span class="g"><b>${bn(s.name)}</b><span>${bn(s.desc)}</span></span>
+      <span class="arr">›</span>
+    </button>`).join("");
+  return appbar("DharaCheck", false) + `<div class="view fade">
+    <h2>${t('scan_title')}</h2><p class="sub">${t('scan_sub')}</p>
+    <div class="card">
+      <button class="btn" onclick="go('confirm',0)">📷 ${t('take')}</button>
+      <button class="btn ghost" onclick="go('confirm',0)">⬆️ ${t('choose')}</button>
+    </div>
+    <span class="pill">${t('or_sample')}</span>
+    <div class="samples">${samples}</div>
+  </div>`;
+}
+
+function field(labelKey, value, editable){
+  return `<div class="field"><label>${t(labelKey)}</label>
+    <div class="val${editable?' editable':''}">${bn(value)}</div></div>`;
+}
+
+function viewConfirm(){
+  const s = SAMPLES[pick]; const f = s.fields;
+  return appbar(t('confirm_title'), true) + `<div class="view fade">
+    <span class="pill">${s.ico} ${t('sampledata')} · ${esc(s.id)}</span>
+    <h2>${t('confirm_title')}</h2><p class="sub">${t('confirm_sub')}</p>
+    <div class="card">
+      ${field('offence', f.offence, true)}
+      <div class="two">${field('amount', f.amount, true)}${field('section', f.section, true)}</div>
+      <div class="two">${field('date', f.date, false)}${field('location', f.location, false)}</div>
+      <div class="two">${field('vehicle', f.vehicle, false)}${field('receiptno', f.receiptno, false)}</div>
+    </div>
+    <button class="btn" onclick="go('result',${pick})">⚖️ ${t('verify')}</button>
+  </div>`;
+}
+
+function viewResult(){
+  const s = SAMPLES[pick];
+  const chipClass = s.verdict;
+  const chipLabel = STATUS_LABEL(s);
+  const findings = s.findings.map(fd=>`<div class="finding"><span class="dot ${fd.s}"></span><span>${bn({en:fd.en,bn:fd.bn})}</span></div>`).join("");
+  const hcase = fakeHash(s.id+"-case"), hrules = "73776cec556eb96432a4b1fc9d0e", hres = fakeHash(s.id+"-res");
+  return appbar(t('result_title'), true) + `<div class="view fade">
+    <div class="card" style="align-items:center">
+      <span class="chip ${chipClass}">${chipLabel}</span>
+      <div style="font-size:.8rem;color:var(--muted);text-align:center">${bn(s.offenceTitle)}${s.limit!=="—"?` · ${t('applicable')} ৳${s.limit}`:""}</div>
+    </div>
+    <div class="card"><label style="font-size:.72rem;color:var(--muted);font-weight:600">${t('explanation')}</label>
+      <div style="font-size:.9rem">${bn(s.exp)}</div></div>
+    <div class="card"><label style="font-size:.72rem;color:var(--muted);font-weight:600">${t('findings')}</label>${findings}</div>
+    <div class="card">
+      <label style="font-size:.72rem;color:var(--muted);font-weight:600">${t('integrity')}</label>
+      <div style="font-size:.76rem;color:var(--muted)">${t('checked_against')}: 2018-act-v1</div>
+      <div class="hashline">case · ${hcase}…</div>
+      <div class="hashline">rules · ${hrules}…</div>
+      <div class="hashline">result · ${hres}…</div>
+    </div>
+    <button class="btn ghost" onclick="go('scan')">↺ ${t('again')}</button>
+  </div>`;
+}
+
+function viewCases(){
+  const rows = SAMPLES.map((s,i)=>{
+    const col = {valid:['var(--ok-bg)','var(--ok-ink)'],bad:['var(--bad-bg)','var(--bad-ink)'],review:['var(--review-bg)','var(--review-ink)']}[s.verdict];
+    return `<div class="case-row">
+      <span style="font-size:1.1rem">${s.ico}</span>
+      <span class="g" onclick="go('result',${i})" style="cursor:pointer"><b>${esc(s.id)}</b><span>${bn(L(s.fields.date))} · ${bn(s.fields.location)}</span></span>
+      <span class="ministatus" style="background:${col[0]};color:${col[1]}">${STATUS_LABEL(s)}</span>
+    </div>`;
+  }).join("");
+  return appbar(t('my_cases'), true) + `<div class="view fade">
+    <h2>${t('my_cases')}</h2><p class="sub">${t('sampledata')}</p>${rows}</div>`;
+}
+
+function STATUS_LABEL(s){
+  const map = {
+    valid:{en:"✓ Valid",bn:"✓ বৈধ"},
+    fine_too_high:{en:"✕ Fine too high",bn:"✕ জরিমানা অত্যধিক"},
+    reason_mismatch:{en:"✕ Reason mismatch",bn:"✕ কারণ অমিল"},
+    manual_review:{en:"👤 Manual review",bn:"👤 পর্যালোচনা"},
+  };
+  const key = s.vlabel || (s.verdict==="valid"?"valid":"manual_review");
+  return L(map[key]);
+}
+
+function fakeHash(seed){ let h=0; for(const c of seed){h=(h*131+c.charCodeAt(0))>>>0;}
+  let out=""; for(let i=0;i<14;i++){ h=(h*16807+i)>>>0; out+="0123456789abcdef"[h&15]; } return out; }
+
+function go(name, p){ route={name}; if(p!=null) pick=p; render(); }
+function render(){
+  const s = document.getElementById("screen");
+  const v = {scan:viewScan, confirm:viewConfirm, result:viewResult, cases:viewCases}[route.name] || viewScan;
+  s.innerHTML = v();
+}
+
+paintStatic();
+render();
+</script>

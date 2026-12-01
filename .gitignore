@@ -1,0 +1,11 @@
+# This is the Round 1 public repo — keep it to static mockup + docs only.
+# Backend / database / AI code is BANNED here before Dec 11, 2026 12:00 PM
+# (Aethermind rulebook §3.2). Build that in a separate location until then.
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+*.log
+.vercel
